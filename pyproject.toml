@@ -1,0 +1,59 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pulse-mcp"
+version = "0.3.0"
+description = "Pulse document-extraction API as MCP tools — hosted gateway and local stdio server"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["mcp", "model-context-protocol", "document-extraction", "pdf", "ocr", "pulse"]
+classifiers = [
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+
+dependencies = [
+    "mcp>=1.27,<2",
+    "httpx>=0.28",
+    "pulse-ai>=2.1.0,<3",
+    "pydantic-settings>=2.10",
+    "tomlkit>=0.15.2",
+    "typing-extensions>=4.12",
+]
+
+[project.urls]
+Homepage = "https://runpulse.com"
+Documentation = "https://docs.runpulse.com/v2/agents/mcp"
+Repository = "https://github.com/Pulse-Software-Corp/pulse-mcp"
+Changelog = "https://github.com/Pulse-Software-Corp/pulse-mcp/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+http = ["uvicorn>=0.35"]
+dev = ["pytest>=8", "pytest-asyncio>=0.24", "pyyaml>=6", "jsonschema>=4.20", "referencing>=0.30"]
+
+[project.scripts]
+pulse-mcp = "pulse_mcp.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["pulse_mcp"]
+
+[tool.hatch.build.targets.sdist]
+only-include = ["pulse_mcp", "README.md", "pyproject.toml", "LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "W"]
+ignore = ["E501", "B008"]
